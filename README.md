@@ -4,6 +4,8 @@ Pilot experiments on adaptive discriminative capacity for spatial transcriptomic
 
 The BRCA1 experiments use the 10x Visium Human Breast Cancer, Block A Section 1 benchmark with 20 reference regions. They ask how to allocate a shared coordinate budget across mixture components, how to choose a candidate using split-molecule evidence, and how coordinate supports affect the outcome of expectation–maximization.
 
-[BRCA1 pilot experiment records (E52–E56)](experiments/BRCA1-E52-E56.md)
+- [BRCA1 pilot experiment records (E52–E56)](experiments/BRCA1-E52-E56.md)
+- [Experiment results ZIP](experiments/BRCA1-E52-E56-results.zip)
+- [Original Python scripts ZIP](experiments/SpatialCapacity_E52-E56_source.zip)
 
-The repository currently contains experiment protocols and reported aggregate results. End-to-end reproduction requires the original training scripts, inputs and per-seed outputs.
+The scripts use BRCA1 inputs and earlier intermediate outputs. The aggregate results archive provides the reported tables. A full rerun requires the input and intermediate files referenced in the scripts.
