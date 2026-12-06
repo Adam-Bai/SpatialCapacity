@@ -6,7 +6,7 @@ import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
 OPTIONAL={"metrics":{"seconds","memory_gb","mean_dim"},"spots":{"umi","entropy","RNA","Histology","Spatial"},"budget":{"seconds"}}
-KEYS={"spots":["dataset","sample","spot_id"],"predictions":["dataset","sample","spot_id","method","seed"],"metrics":["dataset","sample","method","seed"],"embedding":["dataset","sample","spot_id"],"images":["dataset","sample"],"gene_spatial":["dataset","sample","spot_id","gene"],"class_metrics":["dataset","sample","domain","method"],"dimension_support":["dataset","sample","component","coordinate"]}
+KEYS={"spots":["dataset","sample","spot_id"],"predictions":["dataset","sample","spot_id","method","seed"],"metrics":["dataset","sample","method","seed"],"embedding":["dataset","sample","spot_id"],"images":["dataset","sample"],"gene_spatial":["dataset","sample","spot_id","gene"],"class_metrics":["dataset","sample","domain","method"],"dimension_support":["dataset","sample","component","coordinate"],"spatial_axis":["dataset","sample","axis","spot_id"],"expression_distribution":["dataset","sample","domain","gene","unit"]}
 def audit(inp,out,demo=False):
     inp=Path(inp).resolve();out=Path(out);out.mkdir(parents=True,exist_ok=True)
     if inp.name in {"demo","demo_v2"} and not demo:raise ValueError("Synthetic fixture requires --demo")

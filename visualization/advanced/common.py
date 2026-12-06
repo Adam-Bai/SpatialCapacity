@@ -44,12 +44,12 @@ class Context:
     def __init__(self,args):
         self.input=args.input.resolve();self.output=args.output;self.output.mkdir(parents=True,exist_ok=True)
         self.demo=args.demo;self.seed=args.seed;self.formats=args.formats.split(",");self.made=[];self.skipped=[]
-        if self.input.name=="demo" and not self.demo: raise ValueError("Demo requires --demo")
+        if self.input.name in {"demo","demo_v2"} and not self.demo: raise ValueError("Demo requires --demo")
         if not set(self.formats)<= {"pdf","svg","png","tiff"}: raise ValueError("Unsupported format")
     def read(self,n,cols):
         p=self.input/(n+".csv")
         if not p.exists(): self.skipped.append(n+": missing");return None
-        d=pd.read_csv(p,dtype={c:str for c in ["dataset","sample","spot_id","spot_a","spot_b","reference","cluster","domain","coordinate","gene"]})
+        d=pd.read_csv(p,dtype={c:str for c in ["dataset","sample","spot_id","spot_a","spot_b","reference","cluster","domain","coordinate","gene","unit"]})
         missing=set(cols.split())-set(d)
         if missing or d.empty: raise ValueError(str(p)+": missing "+str(missing)+" or empty")
         return d

@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 from common import Context
-import spatial,mechanism,benchmark,biology
+import spatial,mechanism,benchmark,biology,profiles
 
 def main():
     p=argparse.ArgumentParser()
@@ -11,6 +11,6 @@ def main():
     p.add_argument("--demo",action="store_true")
     p.add_argument("--seed",type=int,default=0)
     a=p.parse_args();c=Context(a)
-    for module in (benchmark,spatial,mechanism,biology): module.run(c)
+    for module in (benchmark,spatial,mechanism,biology,profiles): module.run(c)
     c.finish()
 if __name__=="__main__":main()

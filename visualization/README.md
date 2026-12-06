@@ -85,3 +85,9 @@ The legacy entry point remains available. For the expanded modules and new templ
 ## v0.3 — publication workflow
 
 Added an input audit, graph QC and descriptive spatial statistics, raw-label ARI/NMI recheck, offline manifest-based gallery, and optional vector PDF panel assembly. See [workflow guide](workflow/README.md). Run `bash run_v3.sh --demo pdf,svg` or `bash run_v3.sh source_data/BRCA20 output/BRCA20 pdf,svg`. Existing v0.1 and v0.2 entry points remain available. Runtime verification on Ubuntu is pending.
+
+## v0.4 — 原生输入、空间梯度与逐文件索引
+
+**先看 [FIGURE_INDEX.md](FIGURE_INDEX.md)：每个程序能画什么图、读什么文件、输出文件名。再看 [DATA_INDEX.md](DATA_INDEX.md)：每个CSV对应哪些图。**
+
+新增 [adapters](adapters/README.md)（H5AD与标准Visium数据转换）、`advanced/profiles.py`（空间轴梯度、多基因空间图谱、表达矩阵/气泡、堆叠小提琴），沿用 `bash run_v3.sh --demo pdf,svg`，自动调度新版模块。可先执行 `bash tests/check_sources.sh` 检查语法。可选H5AD依赖见 `requirements_adapters.txt`。v0.4尚未在Ubuntu完整实跑。

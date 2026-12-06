@@ -56,3 +56,7 @@ write("enrichment",[[f"Term{i}",rng.random(),rng.integers(1,20),rng.random()/10]
 write("transitions",[["D01","P01",3],["D02","P01",1],["D02","P02",4]],"reference predicted count")
 write("gene_sets",[["Gene1","SetA"],["Gene2","SetA"],["Gene2","SetB"],["Gene3","SetB"]],"gene set")
 print(P)
+
+# v0.4 supplied synthetic profiles; no biological meaning.
+write("spatial_axis",[[ds,s,"SyntheticAxis",str(i),float(i%10)] for i in range(100)],"dataset sample axis spot_id distance")
+write("expression_distribution",[[ds,s,c,"Gene"+str(j),str(i),rng.random()] for c in labels[:5] for j in range(3) for i in range(8)],"dataset sample domain gene unit expression")
