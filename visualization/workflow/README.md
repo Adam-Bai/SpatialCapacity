@@ -1,15 +1,6 @@
-# v0.3 workflow: audit, spatial QC, gallery, and vector PDF assembly
+# Figure assembly and spatial QC
 
-## Ubuntu
-From visualization:
-- bash install.sh (only if dependencies not installed)
-- bash run_v3.sh --demo pdf,svg
-- bash run_v3.sh source_data/BRCA20 output/BRCA20 pdf,svg
-- bash run_v3.sh source_data/MouseBrain52 output/MouseBrain52 pdf,svg
-
-Use a fresh output directory for each analysis revision. The offline gallery is index.html in the output directory. SVG/PNG exports have previews; PDF-only runs have links. The gallery reads manifests rather than treating all files as current results. A failed run may leave partial outputs; only regard a fully successful run as complete.
-
-## Added QC
+## Spatial QC
 - Class counts, cumulative class imbalance curve, observed K, entropy-effective K and largest domain fraction.
 - UMI, detected genes, mitochondrial fraction and capacity distributions when supplied; UMI-capacity hexbin.
 - Degree distributions and spatial degree maps from supplied undirected graph.
@@ -34,6 +25,3 @@ These projects informed the interfaces; no upstream source code was copied:
 - https://github.com/canzarlab/spatial-domain-analysis-framework — reproducible spatial benchmarks
 - https://github.com/zhaofangyuan98/SDMBench — cross-dataset benchmark organization
 - https://github.com/py-pdf/pypdf — optional PDF manipulation dependency
-
-## Validation status
-Source modules and entry points are committed; Ubuntu end-to-end R/Python runtime still needs verification. The synthetic fixture is not experimental evidence. Full AnnData/SpatialData integration, automatic registration, inferential spatial statistics and biological analysis are not part of this update.

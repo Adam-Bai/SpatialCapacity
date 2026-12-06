@@ -17,4 +17,3 @@ python adapters/prepare_h5ad.py /path/to/results.h5ad --output source_data/Mouse
 
 Optional --layer names the supplied expression matrix; default X. --graph names an explicit symmetric obsp graph; graph weights are discarded intentionally for unit-weight QC. --image must match spatial pixel coordinates exactly. --field can map umi, n_genes, mito_pct, RNA, Histology, Spatial, entropy, conflict. All gene names must match var_names exactly. No normalization, DE, UMAP fitting, coordinate registration, or arbitrary graph construction.
 
-These adapters have not been runtime-verified on the user's Ubuntu environment.

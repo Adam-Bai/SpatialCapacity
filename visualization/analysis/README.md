@@ -1,4 +1,4 @@
-# v0.5: observed molecular analysis (not just plotting)
+# Molecular analysis
 
 ## Statistical safeguards
 
@@ -50,14 +50,3 @@ From visualization, point the existing scripts at the relevant analysis output d
     Rscript scripts/plot_R.R source_data/BRCA_contrast/ora_up output/BRCA_contrast/ora_up config/palette.json --formats=pdf,svg
 
 Use separate directories for separate contrasts and directions. Do not merge unrelated DE tables into the single-contrast plotting schema.
-
-## 6. Synthetic smoke test
-
-    bash tests/check_sources.sh
-    python tests/analysis_demo.py --output output/analysis_smoke
-    python analysis/spatial_variation.py --input output/analysis_smoke --output output/analysis_smoke/svg --permutations 99 --demo
-    python analysis/ora.py --de output/analysis_smoke/known_de.csv --universe output/analysis_smoke/known_universe.csv --gmt output/analysis_smoke/synthetic.gmt --direction up --output output/analysis_smoke/ora
-    python analysis/export_counts.py output/analysis_smoke/synthetic.h5ad --output output/analysis_smoke/pb --layer X --domain domain --donor donor --target B --comparison A --marker-gene SyntheticGene000
-    Rscript analysis/paired_de.R output/analysis_smoke/pb output/analysis_smoke/de
-
-Only the last two commands need the optional AnnData fixture and R edgeR, respectively. All fixtures are synthetic, never scientific results. Source and tests are provided but remote Ubuntu execution has not yet been verified.

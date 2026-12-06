@@ -9,3 +9,7 @@ The BRCA1 experiments use the 10x Visium Human Breast Cancer, Block A Section 1 
 - [Original Python scripts ZIP](experiments/SpatialCapacity_E52-E56_source.zip)
 
 The scripts use BRCA1 inputs and earlier intermediate outputs. The aggregate results archive provides the reported tables. A full rerun requires the input and intermediate files referenced in the scripts.
+
+## Visualization
+
+[Spatial transcriptomics figures and molecular analysis](visualization/README.md) · [Figure index](visualization/FIGURE_INDEX.md) · [Data index](visualization/DATA_INDEX.md)

@@ -1,6 +1,6 @@
-# SpatialCapacity 绘图程序总索引（v0.4）
+# 图型与程序索引
 
-本索引以源代码实际实现为准。相同图型按切片、基因、指标、方法重复输出不视为新图型。以下输入 CSV 的精确列名见 source_data/templates/。缺失可选文件则跳过，存在但格式错误则报错。所有图默认使用预先指定的 seed=0（空间对比），不以真实标注挑选最佳 seed。输出文件名中的 DS/S 表示 dataset/sample，M 表示指标，G 表示基因。
+输入字段见 [数据索引](DATA_INDEX.md)。DS/S 表示数据集/切片，M 表示指标。空间图默认展示预先指定的 seed=0。
 
 ## 1. 每个绘图代码文件
 
@@ -34,83 +34,38 @@
 | workflow/assemble.py | 按布局将PDF子图拼成多面板大图，添加a/b/c编号 | 单页PDF+布局JSON | 自定义文件名；保留源矢量内容 |
 | workflow/gallery.py | HTML图册，不新增科学统计图 | 各模块 manifest 与对应文件 | index.html |
 
-## 2. 不直接绘图的文件
+## 2. 分子分析程序
 
-| 文件 | 职责 |
-|---|---|
-| adapters/prepare_h5ad.py | H5AD指定字段、基因、邻接图、预测及已配准图像转CSV |
-| adapters/prepare_visium.py | 标准Space Ranger位置CSV+实验metadata，匹配barcode并按指定图像缩放 |
-| advanced/common.py | 主题、读表、检查、颜色、图像保存、manifest |
-| advanced/run.py | 统一调度高级Python模块（包括 profiles） |
-| scripts/demo_data.py | 旧版20/52类合成测试数据生成器 |
-| advanced/demo.py | 小型v0.2–v0.4合成测试数据生成器，含所有新接口示例 |
-| workflow/audit.py | 检查表头、空文件、重复关键字段、记录版本和输入清单 |
-| workflow/demo_layout.json | 四子图PDF拼版示例（纯合成） |
-| config/palette.json | Python/R共享的模型颜色与20类分类色板 |
-| install.sh | Python隔离环境及R依赖安装入口 |
-| scripts/install_R.R | CRAN/Bioconductor依赖安装 |
-| requirements.txt | 基础Python绘图依赖 |
-| requirements_adapters.txt | 可选AnnData读取依赖 |
-| requirements_assembly.txt | 可选PDF拼版依赖 |
-| run.sh | 基础v0.1批量入口 |
-| run_v2.sh | 基础+高级绘图入口 |
-| run_v3.sh | 数据审计+基础/高级绘图+QC+HTML图册；有pypdf时可拼demo PDF |
-| tests/check_sources.sh | Python编译和shell语法检查；可选R语法解析（非实机图像测试） |
-| README.md | 项目入口、旧版及版本更新说明 |
-| advanced/README.md | 高级图接口与边界说明 |
-| workflow/README.md | QC、图册、拼版方法说明 |
-| adapters/README.md | H5AD/Visium数据接入方法 |
-| FIGURE_INDEX.md | 本索引：逐文件图型与输出 |
-| DATA_INDEX.md | 每个输入CSV对应的消费脚本和图型 |
-| source_data/templates/*.csv | 仅列头模板，不是可运行实验结果 |
-| logs/* | v0.1历史测试日志，不代表当前版本已通过 |
-| .gitignore | 排除真实数据、生成图、缓存、环境目录 |
-
-## 3. 按论文图版找程序
-
-| 正文规划 | 推荐文件 |
-|---|---|
-| Fig.1 方法与理论 | 原创方法示意需另行设计；机制曲线由 advanced/mechanism.py 输出 |
-| Fig.2 benchmark | scripts/plot_python.py, scripts/plot_R.R, advanced/benchmark.py |
-| Fig.3 BRCA20 | advanced/spatial.py, advanced/profiles.py, scripts/plot_python.py |
-| Fig.4 MouseBrain52 | advanced/spatial.py, advanced/benchmark.py, workflow/spatial_qc.py |
-| Fig.5 动态容量机制 | advanced/mechanism.py, advanced/profiles.py, scripts/plot_R.R |
-| Fig.6 生物学证据 | scripts/plot_R.R, advanced/biology.py, advanced/plot_R.R, advanced/profiles.py |
-| Fig.7 消融鲁棒性 | scripts/plot_python.py, advanced/benchmark.py, workflow/spatial_qc.py |
-| Supplementary | 所有模块按真实数据与科学问题选择，不能仅因图可生成就写入论文 |
-| 所有大图 | workflow/assemble.py，手工定义布局与选择面板 |
-
-## 4. 调用方式
-
-最常用（在 visualization 目录）：
-
-    bash run_v3.sh source_data/BRCA20 output/BRCA20 pdf,svg
-
-单独画新版空间梯度和表达图：
-
-    python advanced/profiles.py --input source_data/BRCA20 --output output/BRCA20/profiles --formats pdf,svg
-
-单独画所有高级图：
-
-    python advanced/run.py --input source_data/BRCA20 --output output/BRCA20/advanced_python --formats pdf
-
-Python基础图、R基础图和QC可分别运行：
-
-    python scripts/plot_python.py --input source_data/BRCA20 --output output/BRCA20/python --formats pdf
-    Rscript scripts/plot_R.R source_data/BRCA20 output/BRCA20/R config/palette.json --formats=pdf
-    python workflow/spatial_qc.py --input source_data/BRCA20 --output output/BRCA20/qc --formats pdf
-
-所有输入必须是实际结果。模拟测试使用 bash run_v3.sh --demo pdf,svg。当前尚未在用户Ubuntu完整验收，不宣称全部图型已经成功实跑。
-
-## 5. v0.5 分子分析文件（新增）
-
-| 文件 | 做什么 | 对应图及结果 |
+| 程序 | 分析及图表 | 输出 |
 |---|---|---|
-| analysis/export_counts.py | 从明确指定的H5AD原始计数层导出描述性基因均值、检测比例及配对供体pseudobulk | markers.csv → Marker气泡/热图；pseudobulk_counts.csv、pseudobulk_samples.csv、pseudobulk_qc.csv |
-| analysis/paired_de.R | edgeR供体配对准似然差异表达（至少3个合格独立供体） | de.csv → 火山图；tested_genes.csv、de_library_qc.csv |
-| analysis/ora.py | 指定GMT与实际检验背景的离线超几何通路富集 | enrichment.csv → 富集气泡图；ora_all_tested.csv |
-| analysis/spatial_variation.py | 固定图上的切片内Moran I置换检验，BH校正 | svg_moran_DS__S.pdf/svg，spatial_variation.csv |
-| tests/analysis_demo.py | BH与已知Moran值单元检查，生成合成DE/GMT/H5AD示例 | 不直接绘图；全部合成 |
-| analysis/README.md | 分析方法、统计边界、命令、输出解释 | 不直接绘图 |
+| analysis/export_counts.py | 原始计数的 Marker 描述统计；配对供体 pseudobulk | markers.csv → 气泡/热图；pseudobulk_counts.csv、pseudobulk_samples.csv |
+| analysis/paired_de.R | 供体配对 edgeR 差异表达 | de.csv → 火山图；tested_genes.csv |
+| analysis/ora.py | 指定 GMT 与检验背景的通路富集 | enrichment.csv → 富集气泡 |
+| analysis/spatial_variation.py | 切片内 Moran I 置换检验 | svg_moran_DS__S.pdf/svg、spatial_variation.csv |
 
-完整调用与统计约束见 [analysis/README.md](analysis/README.md)。旧版绘图入口保持不变；真实生物学分析不自动运行。
+具体分析命令见 [分子分析说明](analysis/README.md)。
+
+## 3. 数据接入与图版
+
+| 程序 | 用途 |
+|---|---|
+| adapters/prepare_h5ad.py | H5AD 显式字段、基因表达、预测及图结构转入绘图数据 |
+| adapters/prepare_visium.py | 标准 Visium 坐标与实验元数据匹配、图像缩放 |
+| workflow/audit.py | 检查输入表、关键字段与重复记录 |
+| workflow/assemble.py | 按毫米布局组合 PDF 子图 |
+| workflow/gallery.py | 生成可浏览的图册 |
+
+## 4. 论文图版建议
+
+| 图版 | 内容 | 程序 |
+|---|---|---|
+| Figure 1 | 科学问题与方法框架 | 原创示意另行绘制 |
+| Figure 2 | 跨数据集 Benchmark | plot_python.py、plot_R.R、benchmark.py |
+| Figure 3 | BRCA 复杂肿瘤组织 | spatial.py、profiles.py |
+| Figure 4 | 小鼠脑细粒度解剖区域 | spatial.py、spatial_qc.py、benchmark.py |
+| Figure 5 | 动态容量与信息机制 | mechanism.py、profiles.py |
+| Figure 6 | 分子生物学证据 | biology.py、plot_R.R、profiles.py、analysis/ |
+| Figure 7 | 消融、效率、鲁棒性 | plot_python.py、benchmark.py |
+| 补充图 | 各项独立证据 | 根据真实实验选择 |
+
+图版为建议，并非已生成的论文结果。拼版见 [说明](workflow/README.md)。
