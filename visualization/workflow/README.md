@@ -1,5 +1,7 @@
 # Figure assembly and spatial QC
 
+[Overview](../README.md) · [Figure catalog](../FIGURE_INDEX.md) · [Input data](../DATA_INDEX.md)
+
 ## Spatial QC
 - Class counts, cumulative class imbalance curve, observed K, entropy-effective K and largest domain fraction.
 - UMI, detected genes, mitochondrial fraction and capacity distributions when supplied; UMI-capacity hexbin.
@@ -12,7 +14,9 @@
 ## Vector assembly
 Optional dependency: activate .venv if used, then python -m pip install -r requirements_assembly.txt.
 Example after the demo:
+~~~bash
 python workflow/assemble.py --root output/demo_v3 --layout workflow/demo_layout.json --output output/demo_v3/Figure_demo.pdf
+~~~
 
 For real figures copy demo_layout.json, change demo to false, replace file paths, choose dimensions and panel rectangles in millimeters, top-left origin. Source panels must be single-page PDFs. The compositor fits panels into their boxes without cropping and adds lowercase panel labels. It preserves existing vector content but cannot restore rasterized source layers. Check final text size after scaling; it does not guarantee journal compliance. No automatic scientific panel selection.
 

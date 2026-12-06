@@ -1,5 +1,7 @@
 # Molecular analysis
 
+[Overview](../README.md) · [Figure catalog](../FIGURE_INDEX.md) · [Input data](../DATA_INDEX.md)
+
 ## Statistical safeguards
 
 - Single-slice gene/domain summaries are descriptive. Do not treat Visium spots, serial sections, or random seeds as independent patients or mice.
@@ -14,31 +16,41 @@ Optional AnnData dependency: activate the plotting .venv if used, then install r
 
 Descriptive (single slice is allowed):
 
-    python analysis/export_counts.py /path/to/results.h5ad --output source_data/BRCA_markers --layer counts --domain reference --marker-gene EPCAM --marker-gene COL1A1
+~~~bash
+python analysis/export_counts.py /path/to/results.h5ad --output source_data/BRCA_markers --layer counts --domain reference --marker-gene EPCAM --marker-gene COL1A1
+~~~
 
 The supplied genes are examples, not automatically validated markers. Output markers.csv contains mean log1p(10000 * raw count / library size) and fraction raw count > 0. No p-values or marker discovery.
 
 Paired donor contrast:
 
-    python analysis/export_counts.py /path/to/combined.h5ad --output source_data/BRCA_contrast --layer counts --domain reference --donor patient_id --target Tumor --comparison Stroma --min-spots 20
+~~~bash
+python analysis/export_counts.py /path/to/combined.h5ad --output source_data/BRCA_contrast --layer counts --domain reference --donor patient_id --target Tumor --comparison Stroma --min-spots 20
+~~~
 
 Actual labels must replace the illustrative labels. Output pseudobulk_counts.csv, pseudobulk_samples.csv, pseudobulk_qc.csv and counts_manifest.json. Insufficient donors fail explicitly. Use a fresh directory.
 
 ## 2. Paired edgeR DE
 
-    Rscript analysis/paired_de.R source_data/BRCA_contrast source_data/BRCA_contrast/de
+~~~bash
+Rscript analysis/paired_de.R source_data/BRCA_contrast source_data/BRCA_contrast/de
+~~~
 
 Uses ~donor+group, filterByExpr, TMM, negative-binomial dispersion and quasi-likelihood F-test. Positive log2FC is target minus comparison. Outputs de.csv, tested_genes.csv, de_library_qc.csv, de_manifest.json. Existing R volcano plot consumes de.csv. These models still need assessment of biological replicates and confounding.
 
 ## 3. Offline pathway ORA
 
-    python analysis/ora.py --de source_data/BRCA_contrast/de/de.csv --universe source_data/BRCA_contrast/de/tested_genes.csv --gmt /path/to/species_and_id_matched.gmt --direction up --output source_data/BRCA_contrast/ora_up
+~~~bash
+python analysis/ora.py --de source_data/BRCA_contrast/de/de.csv --universe source_data/BRCA_contrast/de/tested_genes.csv --gmt /path/to/species_and_id_matched.gmt --direction up --output source_data/BRCA_contrast/ora_up
+~~~
 
 Repeat with --direction down in a different directory. Exact tested gene universe required. GMT sets are intersected with that universe before size filters; one-sided hypergeometric test and BH over all eligible terms, including zero-overlap sets. Defaults: FDR<=0.05, absolute log2FC>=1, set size 10–500. Output ora_all_tested.csv, enrichment.csv (overlapping terms only), and ora_manifest.json. If no query genes, fail explicitly. No online gene-set download, species conversion or pathway assertion. Existing enrichment dot plot reads enrichment.csv; plotted overlap does not imply statistical significance.
 
 ## 4. Exploratory within-slice spatial variation
 
-    python analysis/spatial_variation.py --input source_data/MouseBrain52 --output output/MouseBrain52/spatial_variation --permutations 999 --seed 42
+~~~bash
+python analysis/spatial_variation.py --input source_data/MouseBrain52 --output output/MouseBrain52/spatial_variation --permutations 999 --seed 42
+~~~
 
 Requires gene_spatial.csv (all spots per prespecified gene, real zeros included) and spatial_edges.csv (unique undirected graph, no self loops). Standard unit-weight Moran I; isolated nodes are included in N. One-sided permutation p for positive autocorrelation, BH over nonconstant tested genes separately within each slice. Constant genes reported as untested. This tests a within-slice exchangeability null, not independent-patient replication. A graph selected from the same expression data invalidates a straightforward exchangeability interpretation; use an independent geometry-based graph for inference. Preselect genes or test all with explicit --max-genes. With 999 permutations the nominal p floor is 0.001; increase permutations for large families if needed. Outputs spatial_variation.csv and PDF/SVG Moran-I vs adjusted-P plots.
 
@@ -46,7 +58,9 @@ Requires gene_spatial.csv (all spots per prespecified gene, real zeros included)
 
 From visualization, point the existing scripts at the relevant analysis output directory, e.g.:
 
-    Rscript scripts/plot_R.R source_data/BRCA_contrast/de output/BRCA_contrast/de config/palette.json --formats=pdf,svg
-    Rscript scripts/plot_R.R source_data/BRCA_contrast/ora_up output/BRCA_contrast/ora_up config/palette.json --formats=pdf,svg
+~~~bash
+Rscript scripts/plot_R.R source_data/BRCA_contrast/de output/BRCA_contrast/de config/palette.json --formats=pdf,svg
+Rscript scripts/plot_R.R source_data/BRCA_contrast/ora_up output/BRCA_contrast/ora_up config/palette.json --formats=pdf,svg
+~~~
 
 Use separate directories for separate contrasts and directions. Do not merge unrelated DE tables into the single-contrast plotting schema.
