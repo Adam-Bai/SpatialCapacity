@@ -49,3 +49,17 @@
 - 单次对比的DE/富集/marker表请分分析目录保存，避免混合组织或患者。gene_ratio为0–1数值；composition各group的比例和为1。
 - graph boundary是图边上的标签不一致，不等同于病理轮廓的物理距离。
 - 空间QC、配体受体及通路图本身不证明生物学机制。需独立科学验证。
+
+## v0.5 分析中间产物（非常规绘图模板）
+
+| 文件 | 生成程序 | 消费程序/用途 |
+|---|---|---|
+| pseudobulk_counts.csv | analysis/export_counts.py | analysis/paired_de.R；gene及各pseudobulk样本原始整数计数 |
+| pseudobulk_samples.csv | analysis/export_counts.py | paired_de.R；sample_id, donor, group, n_spots |
+| pseudobulk_qc.csv | analysis/export_counts.py | 每供体两组spot数及是否纳入 |
+| tested_genes.csv | analysis/paired_de.R | analysis/ora.py；实际通过过滤的检验背景 |
+| de_library_qc.csv | analysis/paired_de.R | TMM库大小及归一化因子审计 |
+| ora_all_tested.csv | analysis/ora.py | 全部符合大小约束的通路及FDR |
+| spatial_variation.csv | analysis/spatial_variation.py | 切片内Moran I、置换p、BH、图规模及常数基因状态 |
+
+`markers.csv`, `de.csv`, `enrichment.csv` 仍为原有图表接口，由上述分析模块生成。各个对比与ORA方向须独立保存。详见 [analysis/README.md](analysis/README.md)。

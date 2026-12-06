@@ -101,3 +101,16 @@ Python基础图、R基础图和QC可分别运行：
     python workflow/spatial_qc.py --input source_data/BRCA20 --output output/BRCA20/qc --formats pdf
 
 所有输入必须是实际结果。模拟测试使用 bash run_v3.sh --demo pdf,svg。当前尚未在用户Ubuntu完整验收，不宣称全部图型已经成功实跑。
+
+## 5. v0.5 分子分析文件（新增）
+
+| 文件 | 做什么 | 对应图及结果 |
+|---|---|---|
+| analysis/export_counts.py | 从明确指定的H5AD原始计数层导出描述性基因均值、检测比例及配对供体pseudobulk | markers.csv → Marker气泡/热图；pseudobulk_counts.csv、pseudobulk_samples.csv、pseudobulk_qc.csv |
+| analysis/paired_de.R | edgeR供体配对准似然差异表达（至少3个合格独立供体） | de.csv → 火山图；tested_genes.csv、de_library_qc.csv |
+| analysis/ora.py | 指定GMT与实际检验背景的离线超几何通路富集 | enrichment.csv → 富集气泡图；ora_all_tested.csv |
+| analysis/spatial_variation.py | 固定图上的切片内Moran I置换检验，BH校正 | svg_moran_DS__S.pdf/svg，spatial_variation.csv |
+| tests/analysis_demo.py | BH与已知Moran值单元检查，生成合成DE/GMT/H5AD示例 | 不直接绘图；全部合成 |
+| analysis/README.md | 分析方法、统计边界、命令、输出解释 | 不直接绘图 |
+
+完整调用与统计约束见 [analysis/README.md](analysis/README.md)。旧版绘图入口保持不变；真实生物学分析不自动运行。

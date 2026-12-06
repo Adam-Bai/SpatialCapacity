@@ -91,3 +91,7 @@ Added an input audit, graph QC and descriptive spatial statistics, raw-label ARI
 **先看 [FIGURE_INDEX.md](FIGURE_INDEX.md)：每个程序能画什么图、读什么文件、输出文件名。再看 [DATA_INDEX.md](DATA_INDEX.md)：每个CSV对应哪些图。**
 
 新增 [adapters](adapters/README.md)（H5AD与标准Visium数据转换）、`advanced/profiles.py`（空间轴梯度、多基因空间图谱、表达矩阵/气泡、堆叠小提琴），沿用 `bash run_v3.sh --demo pdf,svg`，自动调度新版模块。可先执行 `bash tests/check_sources.sh` 检查语法。可选H5AD依赖见 `requirements_adapters.txt`。v0.4尚未在Ubuntu完整实跑。
+
+## v0.5 — molecular analysis
+
+新增 [analysis/README.md](analysis/README.md)：真实原始计数的描述性Marker、供体配对pseudobulk、edgeR差异表达、离线ORA和空间基因Moran I检验。分析模块独立调用，不在常规制图过程中自动推断或挑选基因。详见 [FIGURE_INDEX.md](FIGURE_INDEX.md) 与 [DATA_INDEX.md](DATA_INDEX.md)。新增合成检查 `python tests/analysis_demo.py --output output/analysis_smoke`，尚未在Ubuntu执行验证。单张切片不支持独立供体层面的推断。
