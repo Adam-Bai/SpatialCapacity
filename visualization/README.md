@@ -1,4 +1,4 @@
-# SpatialCapacity Visualization
+# SpatialTranscriptomicsViz
 
 空间转录组组织域识别、动态容量分析与分子生物学制图。Python 和 R 共享颜色配置，支持 BRCA、Mouse Brain 及其他具有空间坐标的组织切片。
 
