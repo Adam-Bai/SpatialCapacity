@@ -77,3 +77,7 @@ R 编译失败时，检查 R 版本和 Bioconductor 配对、系统库 (libcurl4
 - Python 源码编译、shell 语法检查通过；缩小版 20 类合成数据完整运行，产生 26 张 PDF，manifest 正常。六切片全量 demo 运行触及原构建环境执行时限，已生成大量 PDF，未确认完整结束。详见 logs。
 - 原构建环境无 Rscript，R 脚本和包安装未实机运行验证；需在 Ubuntu 执行 `bash run.sh --demo pdf` 验收。真实 BRCA20/MouseBrain52 未接入，因为实验文件列名、真实坐标和样本映射不在此环境。
 - 此包为 v0.1 可复用基础工程，不是最终论文图，也不包含真实实验结果。
+
+## v0.2 — advanced panels
+
+The legacy entry point remains available. For the expanded modules and new templates see [Advanced figure guide](advanced/README.md). Run `bash run_v2.sh --demo pdf` to test the new small synthetic fixture, or `bash run_v2.sh source_data/BRCA20 output/BRCA20 pdf,svg` for real supplied tables. New outputs are written to `advanced_python/` and `advanced_R/`. The v0.2 runtime is not yet verified on Ubuntu.

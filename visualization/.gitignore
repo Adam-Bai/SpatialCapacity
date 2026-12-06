@@ -7,3 +7,6 @@ __pycache__/
 /source_data/*
 !/source_data/templates/
 !/source_data/templates/*.csv
+
+source_data/demo_v2/
+__pycache__/
