@@ -81,3 +81,7 @@ R 编译失败时，检查 R 版本和 Bioconductor 配对、系统库 (libcurl4
 ## v0.2 — advanced panels
 
 The legacy entry point remains available. For the expanded modules and new templates see [Advanced figure guide](advanced/README.md). Run `bash run_v2.sh --demo pdf` to test the new small synthetic fixture, or `bash run_v2.sh source_data/BRCA20 output/BRCA20 pdf,svg` for real supplied tables. New outputs are written to `advanced_python/` and `advanced_R/`. The v0.2 runtime is not yet verified on Ubuntu.
+
+## v0.3 — publication workflow
+
+Added an input audit, graph QC and descriptive spatial statistics, raw-label ARI/NMI recheck, offline manifest-based gallery, and optional vector PDF panel assembly. See [workflow guide](workflow/README.md). Run `bash run_v3.sh --demo pdf,svg` or `bash run_v3.sh source_data/BRCA20 output/BRCA20 pdf,svg`. Existing v0.1 and v0.2 entry points remain available. Runtime verification on Ubuntu is pending.

@@ -1,0 +1,39 @@
+{
+  "width_mm": 180,
+  "height_mm": 140,
+  "demo": true,
+  "panels": [
+    {
+      "label": "a",
+      "file": "advanced_python/he_reference_Synthetic20__SyntheticSlice.pdf",
+      "x_mm": 3,
+      "y_mm": 3,
+      "width_mm": 86,
+      "height_mm": 64
+    },
+    {
+      "label": "b",
+      "file": "python/spatial_comparison_Synthetic20__SyntheticSlice.pdf",
+      "x_mm": 91,
+      "y_mm": 3,
+      "width_mm": 86,
+      "height_mm": 64
+    },
+    {
+      "label": "c",
+      "file": "python/capacity_map_Synthetic20__SyntheticSlice.pdf",
+      "x_mm": 3,
+      "y_mm": 70,
+      "width_mm": 86,
+      "height_mm": 64
+    },
+    {
+      "label": "d",
+      "file": "qc/class_size_Synthetic20__SyntheticSlice.pdf",
+      "x_mm": 91,
+      "y_mm": 70,
+      "width_mm": 86,
+      "height_mm": 64
+    }
+  ]
+}
