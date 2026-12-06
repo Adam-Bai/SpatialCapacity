@@ -80,3 +80,22 @@ See [analysis methods and commands](analysis/README.md) for statistical assumpti
 | [gallery.py](workflow/gallery.py) | Generate the HTML figure gallery |
 
 See [data import](adapters/README.md) and [figure assembly](workflow/README.md).
+
+## Extended spatial omics figures
+
+| Research area | Figures | Input | Output prefix | Script |
+|---|---|---|---|---|
+| Spatial communication | Ligand–receptor spatial arrows | communication_edges.csv + spots.csv | communication_map_ | [networks.py](advanced/networks.py) |
+| Gene coexpression | Weighted signed undirected gene network | coexpression_edges.csv | coexpression_edges_ | [networks.py](advanced/networks.py) |
+| Regulons | Directed transcription-factor–target network | regulon_edges.csv | regulon_edges_ | [networks.py](advanced/networks.py) |
+| Multimodal neighbors | WNN spatial edge maps, one per modality | wnn_edges.csv + spots.csv | wnn_map_ | [networks.py](advanced/networks.py) |
+| Pseudotime | Spatial and embedding pseudotime maps | pseudotime.csv + spots.csv and/or embedding.csv | pseudotime_spatial_, pseudotime_embedding_ | [trajectories.py](advanced/trajectories.py) |
+| Trajectories | Supplied branching paths over spatial/embedding coordinates | trajectory_nodes.csv + trajectory_edges.csv | trajectory_ | [trajectories.py](advanced/trajectories.py) |
+| RNA velocity | Vector arrows and regular-grid streamlines | velocity.csv and/or velocity_grid.csv | velocity_, velocity_stream_ | [trajectories.py](advanced/trajectories.py) |
+| Deconvolution | Spatial composition pies, dominant type, fraction atlas | deconvolution.csv + spots.csv | deconvolution_pies_, deconvolution_dominant_, deconvolution_atlas_ | [anatomy.py](advanced/anatomy.py) |
+| Serial sections | Registered 3D point cloud and orthogonal projections | registered_sections.csv | serial_sections_3d_, serial_section_projections_ | [anatomy.py](advanced/anatomy.py) |
+| Multiscale anatomy | Supplied polygon outlines by resolution level | contours.csv | multiscale_contours_ | [anatomy.py](advanced/anatomy.py) |
+| Pathway hierarchy | Supplied rooted term hierarchy, score-colored nodes | enrichment_tree.csv | enrichment_tree_ | [enrichment.py](advanced/enrichment.py) |
+| Pathway distributions | Ridge densities of supplied pathway scores | pathway_scores.csv | pathway_ridges__ | [enrichment.py](advanced/enrichment.py) |
+
+These panels visualize supplied estimates and geometry. They do not infer cell communication, gene regulatory networks, pseudotime, RNA velocity, deconvolution, registration, or ontology relationships. See [extended figure inputs and usage](advanced/EXTENDED_FIGURES.md).

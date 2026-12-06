@@ -17,6 +17,7 @@ Standalone scientific visualization and general-purpose molecular analysis for s
 | Capacity and evidence | Capacity landscape, allocation trajectory, coordinate support, ternary evidence, conflict, pair corrections | [Mechanism](advanced/mechanism.py) |
 | Gene expression | Marker dot plot, gene heatmap, spatial gene atlas, spatial gradients, stacked violin plots | [Profiles](advanced/profiles.py), [R](scripts/plot_R.R), [Advanced R](advanced/plot_R.R) |
 | Molecular biology | Volcano, enrichment, GSEA, gene networks, ligand–receptor matrix, chord diagram, UpSet | [Biology](advanced/biology.py), [R](scripts/plot_R.R) |
+| Extended spatial omics | Communication and regulatory networks, WNN, pseudotime, velocity, deconvolution, 3D sections, multiscale contours, pathway ridges and trees | [Extended figures](advanced/EXTENDED_FIGURES.md) |
 | Spatial quality control | Domain size, Lorenz curve, UMI, graph degree, Moran's I, neighborhood mixing | [Spatial QC](workflow/spatial_qc.py) |
 
 ## Quick start
@@ -64,3 +65,5 @@ For biological statistics, see [molecular analysis](analysis/README.md). For PDF
 Spatial coordinates must match the registered image. Prediction labels must remain unmodified for ARI/NMI; Hungarian alignment is used only for visualization and matched-class evaluation. Single-slice expression summaries are descriptive, and donor-level inference requires independent biological replicates. GSEA and ligand–receptor plots consume supplied analysis results.
 
 The basic Python demonstration has been executed. Full advanced Python and R validation on Ubuntu is pending. Synthetic examples are not research findings.
+
+Extended figures visualize externally supplied estimates and geometry; upstream inference and registration are not performed. See [extended input specifications](advanced/EXTENDED_FIGURES.md).

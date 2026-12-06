@@ -7,6 +7,8 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 OPTIONAL={"metrics":{"seconds","memory_gb","mean_dim"},"spots":{"umi","entropy","RNA","Histology","Spatial"},"budget":{"seconds"}}
 KEYS={"spots":["dataset","sample","spot_id"],"predictions":["dataset","sample","spot_id","method","seed"],"metrics":["dataset","sample","method","seed"],"embedding":["dataset","sample","spot_id"],"images":["dataset","sample"],"gene_spatial":["dataset","sample","spot_id","gene"],"class_metrics":["dataset","sample","domain","method"],"dimension_support":["dataset","sample","component","coordinate"],"spatial_axis":["dataset","sample","axis","spot_id"],"expression_distribution":["dataset","sample","domain","gene","unit"]}
+KEYS.update({"communication_edges":["dataset","sample","sender_spot","receiver_spot","ligand","receptor"],"coexpression_edges":["dataset","sample","gene_a","gene_b"],"regulon_edges":["dataset","sample","regulator","target"],"wnn_edges":["dataset","sample","spot_a","spot_b","modality"],"pseudotime":["dataset","sample","spot_id","lineage"],"trajectory_nodes":["dataset","sample","space","node"],"trajectory_edges":["dataset","sample","space","node_a","node_b"],"velocity":["dataset","sample","space","spot_id"],"deconvolution":["dataset","sample","spot_id","cell_type"],"registered_sections":["dataset","sample","spot_id"],"contours":["dataset","sample","level","domain","polygon","vertex"],"enrichment_tree":["analysis","child"]})
+KEYS["velocity_grid"]=["dataset","sample","space","x","y"]
 def audit(inp,out,demo=False):
     inp=Path(inp).resolve();out=Path(out);out.mkdir(parents=True,exist_ok=True)
     if inp.name in {"demo","demo_v2"} and not demo:raise ValueError("Synthetic fixture requires --demo")

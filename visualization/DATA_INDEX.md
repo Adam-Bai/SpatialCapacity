@@ -77,3 +77,23 @@ The [molecular analysis guide](analysis/README.md) explains how to generate thes
 - Keep separate DE contrasts and enrichment analyses in separate directories. Gene ratios and composition fractions lie in [0,1]; composition sums to one per group.
 - Graph boundaries describe label disagreements on edges, not physical contours. Ligand–receptor scores and pathway associations alone do not establish biological mechanisms.
 - Spots, serial sections, and random seeds are not independent donors. See the [analysis guide](analysis/README.md).
+
+## Extended figure data
+
+| Input | Observation | Figures |
+|---|---|---|
+| communication_edges.csv | Directed spot pair, ligand, receptor, score | Spatial communication arrows |
+| coexpression_edges.csv | Undirected gene pair, signed weight | Gene coexpression network |
+| regulon_edges.csv | Regulator, target, signed weight | Regulon network |
+| wnn_edges.csv | Undirected spot pair, modality, weight | WNN relation maps |
+| pseudotime.csv | Spot, lineage, supplied pseudotime | Tissue and embedding pseudotime |
+| trajectory_nodes.csv | Path node coordinates in spatial or embedding space | Trajectory graph |
+| trajectory_edges.csv | Path node pair in matching space | Trajectory graph |
+| velocity.csv | Spot coordinates and supplied vector components | Velocity arrows |
+| velocity_grid.csv | Uniform rectangular grid and vector components | Velocity streamlines |
+| deconvolution.csv | Spot, cell type, fraction, pie radius | Composition pies and fraction maps |
+| registered_sections.csv | Registered spot x/y/z and domain | Serial-section 3D and projections |
+| contours.csv | Scale level, domain, polygon, ordered vertex and x/y | Multiscale contours |
+| enrichment_tree.csv | Analysis, parent term, child term, child score | Rooted term hierarchy |
+
+The existing pathway_scores.csv also supports pathway ridge plots. Exact headers are in [CSV templates](source_data/templates); detailed geometry and units are described in [extended figures](advanced/EXTENDED_FIGURES.md).

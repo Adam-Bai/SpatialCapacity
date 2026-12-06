@@ -26,7 +26,7 @@ def gallery(root):
         counts[name]=len(cards)
         sections.append(f'<h2>{esc(name)} ({len(cards)})</h2><div class="grid">{"".join(cards)}</div>')
     if len(demos)>1:raise ValueError("Mixed real and synthetic manifests")
-    demo=bool(demos and True in demos);title="SYNTHETIC DEMO — NOT RESULTS" if demo else "SpatialCapacity figure gallery"
+    demo=bool(demos and True in demos);title="SYNTHETIC DEMO — NOT RESULTS" if demo else "SpatialTranscriptomicsViz figure gallery"
     page=f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>{title}</title>
 <style>body{{font:15px system-ui,sans-serif;margin:32px;color:#30343b;background:#fafafa}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}}article{{background:white;border:1px solid #ddd;padding:12px;overflow-wrap:anywhere}}img{{width:100%;height:160px;object-fit:contain}}h3{{font-size:13px}}a{{color:#2878b5}}</style>
 <h1>{title}</h1><p>{sum(counts.values())} manifest-listed panels. PDF links retain original quality. Rebuild with PNG or SVG for thumbnails.</p>{"".join(sections)}</html>'''

@@ -37,6 +37,7 @@ Open the output directory's `index.html` to browse generated figures. PDF/SVG ar
 | Molecular biology | Volcano, enrichment, GSEA running-score plots, gene networks, ligand–receptor matrices, chord plots, UpSet | [biology](visualization/advanced/biology.py), [R](visualization/scripts/plot_R.R), [advanced R](visualization/advanced/plot_R.R) |
 | Capacity and evidence | Capacity maps, allocation trajectories, dimension support, ternary evidence, conflict maps, pair corrections, theory plots | [mechanism](visualization/advanced/mechanism.py) |
 | Spatial QC | Domain imbalance, UMI, graph degree, mixing, Moran I | [spatial QC](visualization/workflow/spatial_qc.py) |
+| Extended spatial omics | Communication and regulatory networks, WNN, pseudotime, velocity, deconvolution, 3D sections, multiscale contours, pathway ridges and trees | [Extended figures](visualization/advanced/EXTENDED_FIGURES.md) |
 | Publication layout | Vector PDF panel composition | [assembly](visualization/workflow/assemble.py) |
 
 [Complete figure catalog (script → inputs → outputs)](visualization/FIGURE_INDEX.md) · [Input table catalog](visualization/DATA_INDEX.md)
@@ -60,3 +61,5 @@ The preview above was rendered with the basic Python script (26 panels generated
 ## Examples
 
 The [example gallery](visualization/examples/README.md) contains rendered figures and reproducible synthetic demonstrations. The example values and method labels are illustrative, not reported performance. No real experiment archives are included in the current source tree.
+
+Extended figures visualize externally supplied estimates and geometry; upstream inference and registration are not performed. See [extended input specifications](visualization/advanced/EXTENDED_FIGURES.md).

@@ -49,7 +49,7 @@ class Context:
     def read(self,n,cols):
         p=self.input/(n+".csv")
         if not p.exists(): self.skipped.append(n+": missing");return None
-        d=pd.read_csv(p,dtype={c:str for c in ["dataset","sample","spot_id","spot_a","spot_b","reference","cluster","domain","coordinate","gene","unit"]})
+        d=pd.read_csv(p,dtype={c:str for c in ["dataset","sample","spot_id","spot_a","spot_b","reference","cluster","domain","coordinate","gene","unit","sender_spot","receiver_spot","ligand","receptor","gene_a","gene_b","regulator","target","modality","lineage","space","node","node_a","node_b","cell_type","level","polygon","analysis","parent","child","term"]})
         missing=set(cols.split())-set(d)
         if missing or d.empty: raise ValueError(str(p)+": missing "+str(missing)+" or empty")
         return d

@@ -1,4 +1,4 @@
-"""Small synthetic fixture for testing all v0.2 input families. Not research data."""
+"""Synthetic plotting examples. Not research data."""
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -60,3 +60,20 @@ print(P)
 # v0.4 supplied synthetic profiles; no biological meaning.
 write("spatial_axis",[[ds,s,"SyntheticAxis",str(i),float(i%10)] for i in range(100)],"dataset sample axis spot_id distance")
 write("expression_distribution",[[ds,s,c,"Gene"+str(j),str(i),rng.random()] for c in labels[:5] for j in range(3) for i in range(8)],"dataset sample domain gene unit expression")
+
+# Additional synthetic visual examples. No model or biological inference.
+write("communication_edges",[[ds,s,str(i),str(i+1),"SyntheticLigand","SyntheticReceptor",rng.random()] for i in range(0,80,3) if i%10!=9],"dataset sample sender_spot receiver_spot ligand receptor score")
+write("coexpression_edges",[[ds,s,"Gene"+str(i),"Gene"+str(j),rng.uniform(-1,1)] for i in range(6) for j in range(i+1,6)],"dataset sample gene_a gene_b weight")
+write("regulon_edges",[[ds,s,"TF"+str(i),"Gene"+str(j),rng.uniform(-1,1)] for i in range(2) for j in range(6)],"dataset sample regulator target weight")
+write("wnn_edges",[[*e,m,rng.random()] for e in edges[:40] for m in ["RNA","Histology"]],"dataset sample spot_a spot_b modality weight")
+write("pseudotime",[[ds,s,str(i),"SyntheticLineage",i%10/9] for i in range(100)],"dataset sample spot_id lineage pseudotime")
+write("trajectory_nodes",[[ds,s,"spatial",n,x,y] for n,x,y in [("Root",10,50),("Branch",50,50),("TipA",100,20),("TipB",100,80)]],"dataset sample space node x y")
+write("trajectory_edges",[[ds,s,"spatial",a,b] for a,b in [("Root","Branch"),("Branch","TipA"),("Branch","TipB")]],"dataset sample space node_a node_b")
+write("velocity",[[ds,s,"spatial",str(i),10+(i%10)*10,10+(i//10)*10,3,float(np.sin(i/10))*3] for i in range(100)],"dataset sample space spot_id x y vx vy")
+mix=rng.dirichlet([1,1,1],size=100)
+write("deconvolution",[[ds,s,str(i),"SyntheticType"+str(j),float(mix[i,j]),3.5] for i in range(100) for j in range(3)],"dataset sample spot_id cell_type fraction radius")
+write("registered_sections",[[ds,"Slice"+str(z),str(i),10+(i%10)*10,10+(i//10)*10,z*18,refs[i]] for z in range(3) for i in range(100)],"dataset sample spot_id x y z domain")
+write("contours",[[ds,s,l,d,d,k,x,y] for l,d,box in [("Coarse","RegionA",[(10,10),(100,10),(100,100),(10,100)]),("Fine","RegionB",[(10,10),(55,10),(55,100),(10,100)]),("Fine","RegionC",[(55,10),(100,10),(100,100),(55,100)])] for k,(x,y) in enumerate(box)],"dataset sample level domain polygon vertex x y")
+write("enrichment_tree",[["SyntheticAnalysis",p,ch,v] for p,ch,v in [("Root","BranchA",.4),("Root","BranchB",.6),("BranchA","Term1",.2),("BranchA","Term2",.9),("BranchB","Term3",.5)]],"analysis parent child score")
+
+write("velocity_grid",[[ds,s,"spatial",x,y,3,float(np.sin(x/30))*2] for x in range(10,101,10) for y in range(10,101,10)],"dataset sample space x y vx vy")
