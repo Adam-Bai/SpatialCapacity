@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+/output/
+/source_data/*
+!/source_data/templates/
+!/source_data/templates/*.csv

@@ -1,0 +1,33 @@
+{
+  "demo": true,
+  "produced": [
+    "benchmark_ARI",
+    "heatmap_ARI",
+    "paired_ARI",
+    "benchmark_NMI",
+    "heatmap_NMI",
+    "paired_NMI",
+    "runtime_accuracy",
+    "seed_stability",
+    "capacity_curve_Demo20",
+    "budget_tradeoff_Demo20",
+    "ablation_Demo20",
+    "domain_legend_Demo20",
+    "reference_Demo20__Demo20_1",
+    "capacity_map_Demo20__Demo20_1",
+    "entropy_map_Demo20__Demo20_1",
+    "umi_map_Demo20__Demo20_1",
+    "RNA_map_Demo20__Demo20_1",
+    "Histology_map_Demo20__Demo20_1",
+    "Spatial_map_Demo20__Demo20_1",
+    "error_map_Demo20__Demo20_1",
+    "rare_recall_Demo20__Demo20_1",
+    "confusion_Demo20__Demo20_1",
+    "spatial_comparison_Demo20__Demo20_1",
+    "domain_capacity_Demo20__Demo20_1",
+    "capacity_entropy_Demo20__Demo20_1",
+    "embedding_Demo20__Demo20_1"
+  ],
+  "skipped": [],
+  "seed_for_spatial": 0
+}
