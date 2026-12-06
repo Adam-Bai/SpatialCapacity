@@ -1,6 +1,6 @@
 # SpatialTranscriptomicsViz
 
-Scientific visualization and molecular analysis for spatial transcriptomics, implemented in Python and R.
+Standalone scientific visualization and general-purpose molecular analysis for spatial transcriptomics. The toolkit consumes user-supplied results; it does not train spatial domain identification models.
 
 [Figure catalog](FIGURE_INDEX.md) · [Input data](DATA_INDEX.md) · [Data import](adapters/README.md) · [Molecular analysis](analysis/README.md) · [Figure assembly](workflow/README.md)
 
@@ -31,8 +31,7 @@ bash run_v3.sh --demo pdf,svg
 To plot your own data:
 
 ~~~bash
-bash run_v3.sh source_data/BRCA20 output/BRCA20 pdf,svg
-bash run_v3.sh source_data/MouseBrain52 output/MouseBrain52 pdf,svg
+bash run_v3.sh source_data/MyDataset output/MyDataset pdf,svg
 ~~~
 
 Open the generated index.html to browse the figures. PDF and SVG retain vector elements; PNG and TIFF are exported at 600 DPI. Dense spatial layers may be rasterized. Use a fresh output directory for each analysis.
@@ -41,13 +40,13 @@ Open the generated index.html to browse the figures. PDF and SVG retain vector e
 
 ~~~bash
 # Basic Python figures
-python scripts/plot_python.py --input source_data/BRCA20 --output output/basic --formats pdf,svg
+python scripts/plot_python.py --input source_data/MyDataset --output output/basic --formats pdf,svg
 
 # Advanced Python figures
-python advanced/run.py --input source_data/BRCA20 --output output/advanced --formats pdf,svg
+python advanced/run.py --input source_data/MyDataset --output output/advanced --formats pdf,svg
 
 # R statistical and molecular figures
-Rscript scripts/plot_R.R source_data/BRCA20 output/R config/palette.json --formats=pdf,svg
+Rscript scripts/plot_R.R source_data/MyDataset output/R config/palette.json --formats=pdf,svg
 ~~~
 
 ## Color palettes

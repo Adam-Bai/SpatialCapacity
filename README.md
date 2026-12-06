@@ -1,6 +1,8 @@
 # SpatialTranscriptomicsViz
 
-Python and R visualization for spatial transcriptomics, spatial domain identification, molecular analysis, and publication figures.
+A standalone Python and R visualization toolkit for spatial transcriptomics. It converts user-supplied spatial data, expression summaries, and analysis results into scientific figures.
+
+This repository contains plotting utilities, general-purpose analysis helpers, input templates, and synthetic demonstrations. Research-model implementations, training pipelines, and private experimental results are maintained separately.
 
 ![Synthetic demonstration: ARI boxplot, capacity response curve and spatial reference domains](visualization/examples/preview.webp)
 
@@ -17,10 +19,10 @@ bash install.sh
 bash run_v3.sh --demo pdf,svg
 ```
 
-For your own results, place the relevant CSV tables in an input directory:
+For your own results, prepare the relevant CSV tables using the [input templates](visualization/source_data/templates), then specify your input and output directories:
 
 ```bash
-bash run_v3.sh source_data/BRCA20 output/BRCA20 pdf,svg
+bash run_v3.sh source_data/MyDataset output/MyDataset pdf,svg
 ```
 
 Open the output directory's `index.html` to browse generated figures. PDF/SVG are suitable for editing; PNG/TIFF are exported at 600 DPI. Some dense spatial layers are rasterized.
@@ -45,7 +47,7 @@ Open the output directory's `index.html` to browse generated figures. PDF/SVG ar
 
 Both languages use the shared [palette configuration](visualization/config/palette.json). Larger domain sets use a high-distinction palette; categorical colors are not guaranteed to be distinguishable under every form of color vision deficiency.
 
-## Data and analysis
+## Documentation
 
 - [Usage and installation](visualization/README.md)
 - [AnnData and standard Visium adapters](visualization/adapters/README.md)
@@ -55,14 +57,6 @@ Both languages use the shared [palette configuration](visualization/config/palet
 
 The preview above was rendered with the basic Python script (26 panels generated in the local synthetic test). Full Ubuntu validation of the advanced Python and R workflow remains pending. GSEA and ligand–receptor figures require supplied analysis results.
 
-## SpatialCapacity research records
+## Examples
 
-Pilot experiments on adaptive discriminative capacity for spatial transcriptomics domain identification.
-
-The BRCA1 experiments use the 10x Visium Human Breast Cancer, Block A Section 1 benchmark with 20 reference regions. They ask how to allocate a shared coordinate budget across mixture components, how to choose a candidate using split-molecule evidence, and how coordinate supports affect the outcome of expectation–maximization.
-
-- [BRCA1 pilot experiment records (E52–E56)](experiments/BRCA1-E52-E56.md)
-- [Experiment results ZIP](experiments/BRCA1-E52-E56-results.zip)
-- [Original Python scripts ZIP](experiments/SpatialCapacity_E52-E56_source.zip)
-
-The scripts use BRCA1 inputs and earlier intermediate outputs. The aggregate results archive provides the reported tables. A full rerun requires the input and intermediate files referenced in the scripts.
+The [example gallery](visualization/examples/README.md) contains rendered figures and reproducible synthetic demonstrations. The example values and method labels are illustrative, not reported performance. No real experiment archives are included in the current source tree.

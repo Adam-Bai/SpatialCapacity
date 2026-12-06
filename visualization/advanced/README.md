@@ -16,8 +16,8 @@
 From the visualization directory:
 
 ~~~bash
-python advanced/run.py --input source_data/BRCA20 --output output/advanced --formats pdf,svg
-Rscript advanced/plot_R.R source_data/BRCA20 output/advanced_R config/palette.json --formats=pdf,svg
+python advanced/run.py --input source_data/MyDataset --output output/advanced --formats pdf,svg
+Rscript advanced/plot_R.R source_data/MyDataset output/advanced_R config/palette.json --formats=pdf,svg
 ~~~
 
 See the figure catalog for each module's inputs and output filenames. H&E requires registered coordinates. Graph boundaries are edge disagreements rather than physical contours. Ternary evidence requires comparable nonnegative scores. GSEA and ligand–receptor panels use supplied analysis results.

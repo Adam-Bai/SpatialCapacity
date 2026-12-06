@@ -7,7 +7,7 @@ Both scripts export one sample per directory. Use unique dataset/sample values a
 ## Standard 10x Visium (no new dependencies)
 From visualization:
 ~~~bash
-python adapters/prepare_visium.py --spatial-dir /path/to/spatial --metadata /path/to/spot_results.csv --dataset BRCA20 --sample BRCA1 --output source_data/BRCA20 --barcode spot_id --reference reference --capacity capacity --image hires
+python adapters/prepare_visium.py --spatial-dir /path/to/spatial --metadata /path/to/spot_results.csv --dataset MyDataset --sample Slice01 --output source_data/MyDataset --barcode spot_id --reference reference --capacity capacity --image hires
 ~~~
 
 The metadata must contain barcode, reference and capacity columns (actual names passed on CLI). Standard Space Ranger full-resolution pixel columns are scaled by the matching hires/lowres factor. Coordinates use x=column, y=row. Does not read 10x gene matrices or support Visium HD parquet.
@@ -20,7 +20,7 @@ python -m pip install -r requirements_adapters.txt
 
 Example (substitute exact obs/obsm names, not guessed fields):
 ~~~bash
-python adapters/prepare_h5ad.py /path/to/results.h5ad --output source_data/MouseBrain52 --dataset MouseBrain52 --sample MBA --reference reference --capacity capacity --spatial-key spatial --prediction SpatialCapacity=pred --embedding-key X_umap --field umi=total_counts --gene Mbp --gene Snap25
+python adapters/prepare_h5ad.py /path/to/results.h5ad --output source_data/MyDataset --dataset MyDataset --sample Slice01 --reference reference --capacity capacity --spatial-key spatial --prediction SpatialCapacity=pred --embedding-key X_umap --field umi=total_counts --gene Mbp --gene Snap25
 ~~~
 
 Optional --layer names the supplied expression matrix; default X. --graph names an explicit symmetric obsp graph; graph weights are discarded intentionally for unit-weight QC. --image must match spatial pixel coordinates exactly. --field can map umi, n_genes, mito_pct, RNA, Histology, Spatial, entropy, conflict. All gene names must match var_names exactly. No normalization, DE, UMAP fitting, coordinate registration, or arbitrary graph construction.

@@ -22,6 +22,10 @@ These examples are not observed biological data or valid benchmark comparisons.
 
 See [palette.json](../config/palette.json) to customize the colors.
 
+## Reproduce the synthetic examples
+
+The [demo generator](../advanced/demo.py) creates a small artificial spatial grid, illustrative predictions, expression values, and analysis summaries. It does not run or implement a research model. Some method names are retained as illustrative labels for the existing plotting interfaces.
+
 ## Generate a gallery
 
 From the visualization directory:
@@ -30,4 +34,4 @@ From the visualization directory:
 bash run_v3.sh --demo pdf,svg
 ~~~
 
-Open the generated index.html. Full advanced Python and R runtime validation remains pending.
+Open output/demo_v3/index.html after the full run. Generated datasets and outputs are excluded from Git. Full advanced Python and R runtime validation remains pending.
